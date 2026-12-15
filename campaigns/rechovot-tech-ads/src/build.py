@@ -21,18 +21,19 @@ from ads import GROUPS  # noqa: E402
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 W, H = 1080, 1350
 
+# The community link that replaces {{LINK_JOIN}} / {{LINK_INTEREST}} in every post.
+LINK_URL = "https://linktr.ee/rehovotech"
+
 UI = {
     "he": {"dir": "rtl", "brand": "רחובות טק", "brand2": "Rehovot Tech",
            "tag": "קהילת ההייטק של רחובות והסביבה",
            "cta": "הצטרפו לקהילה · ללא תשלום",
            "copy": "העתקת הטקסט", "copied": "הועתק ✓",
-           "link": "קישור להצטרפות (יחליף את {{LINK_JOIN}} בהעתקה)",
            "png": "הורדת התמונה (PNG)", "post": "טקסט הפוסט", "back": "כל המודעות"},
     "ru": {"dir": "ltr", "brand": "Rehovot Tech", "brand2": "רחובות טק",
            "tag": "Сообщество хайтека Реховота и окрестностей",
            "cta": "Вступайте · бесплатно",
            "copy": "העתקת הטקסט", "copied": "הועתק ✓",
-           "link": "קישור להצטרפות (יחליף את {{LINK_JOIN}} בהעתקה)",
            "png": "הורדת התמונה (PNG)", "post": "טקסט הפוסט (רוסית)", "back": "כל המודעות"},
 }
 
@@ -80,13 +81,8 @@ MARK = ('<svg viewBox="0 0 52 52" fill="none" stroke="#0b1e2d" stroke-width="4" 
         '<path d="M19 19l4 13M33 19l-4 13M20 16h12"/></svg>')
 
 JS = """
-const KEY=document.body.dataset.storage;const TOKEN=document.body.dataset.token;const inp=document.getElementById('link');
-try{inp.value=localStorage.getItem(KEY)||''}catch(e){}
-inp.addEventListener('input',()=>{try{localStorage.setItem(KEY,inp.value)}catch(e){}});
 document.querySelectorAll('[data-copy-target]').forEach(btn=>btn.addEventListener('click',async e=>{
-  const link=inp.value.trim();
-  if(!(link.startsWith('https://')||link.startsWith('http://'))){inp.focus();alert('יש להזין קישור תקין לפני ההעתקה');return;}
-  const t=document.getElementById(btn.dataset.copyTarget).innerText.replaceAll(TOKEN,link);
+  const t=document.getElementById(btn.dataset.copyTarget).innerText;
   try{await navigator.clipboard.writeText(t)}catch(err){
     const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
   }
@@ -124,14 +120,14 @@ def ad_page(group: dict, i: int, ad: dict) -> str:
     png = f"../../images/ads/{group['id']}-{ad['slug']}.png"
     tdir = "ltr" if group["lang"] == "ru" else "rtl"
     token = group.get("link_placeholder", "{{LINK_JOIN}}")
-    storage_key = group.get("storage_key", "rt-join-link")
-    link_label = group.get("link_label", ui["link"])
+    link = group.get("link_url", LINK_URL)
+    text = ad["text"].replace(token, link)
     translation = (
         '<div class="translation"><h3>תרגום לעברית</h3>'
-        f'<div class="text" id="translation" dir="rtl">{html.escape(ad["translation"])}</div>'
+        f'<div class="text" id="translation" dir="rtl">{html.escape(ad["translation"].replace(token, link))}</div>'
         '<div class="btns"><button data-copy-target="translation" data-ok="הועתק ✓">העתקת התרגום לעברית</button></div></div>'
     ) if ad.get("translation") else ""
-    return head(f"רחובות טק · {group['name']} · {i}", "he", "rtl") + f"""<body data-token="{html.escape(token)}" data-storage="{html.escape(storage_key)}">
+    return head(f"רחובות טק · {group['name']} · {i}", "he", "rtl") + f"""<body>
 {poster(ad, ui, img)}
 <div class="page">
   <div class="poster-wrap"><img src="{png}" alt="תצוגה מקדימה של המודעה"></div>
@@ -140,9 +136,7 @@ def ad_page(group: dict, i: int, ad: dict) -> str:
     <div class="meta">{ad['slug']} · <a href="../../index.html">{ui['back']}</a></div>
     <div class="note">{html.escape(group['note'])}</div>
     <div><b>{ui['post']}</b></div>
-    <div class="text" id="post" dir="{tdir}">{html.escape(ad['text'])}</div>
-    <label for="link">{html.escape(link_label)}</label>
-    <input id="link" placeholder="https://…">
+    <div class="text" id="post" dir="{tdir}">{html.escape(text)}</div>
     <div class="btns"><button id="copy" data-copy-target="post" data-ok="{ui['copied']}">{ui['copy']}</button>
       <a href="{png}" download>{ui['png']}</a></div>
     {translation}

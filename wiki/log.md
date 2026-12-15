@@ -2,6 +2,7 @@
 
 ## 2026-12-15
 
+* **Update**: [Rechovot Tech launch ads pack](catalog/rechovot-tech-ads.md): every post now contains the community link, https://linktr.ee/rehovotech, so the link input field was removed.
 * **Update**: [Rechovot Tech launch ads pack](catalog/rechovot-tech-ads.md): logo 4, Science & entrepreneurship, is now the chosen logo. The other four variants were removed.
 * **Creation**: [Rechovot Tech launch ads pack](catalog/rechovot-tech-ads.md), the first catalog entry for the GitHub Pages site.
 * **Creation**: Set up the LLM Wiki as an OKF v0.3 bundle, with `raw/`, `wiki/`, and the `AGENTS.md` schema.

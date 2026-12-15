@@ -35,7 +35,7 @@ input{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid 
 .poster-wrap img{display:block;width:100%;height:100%;object-fit:contain}
 @media (min-width:1360px){.page{grid-template-columns:minmax(0,648px) minmax(0,640px);align-items:start}}
 @media (max-width:700px){.page{padding:16px}.poster-wrap{width:100%}}
-</style></head><body data-token="{{LINK_INTEREST}}" data-storage="rt-founding-interest-link">
+</style></head><body>
 <div class="poster" dir="ltr" style="background-image:url('../../images/gen/06-founding-c.png')">
   <div class="top"><div class="mark"><svg viewBox="0 0 52 52" fill="none" stroke="#0b1e2d" stroke-width="4" stroke-linecap="round"><circle cx="14" cy="16" r="6"/><circle cx="38" cy="16" r="6"/><circle cx="26" cy="38" r="6"/><path d="M19 19l4 13M33 19l-4 13M20 16h12"/></svg></div>
     <div class="brand"><b>Rehovot Tech</b><span>רחובות טק · Сообщество хайтека Реховота и окрестностей</span></div></div>
@@ -68,11 +68,9 @@ input{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid 
 
 Участие без оплаты. Задачи и доступное время обсудим вместе.
 
-Хотите узнать больше? Оставьте контакт: {{LINK_INTEREST}}
+Хотите узнать больше? Оставьте контакт: https://linktr.ee/rehovotech
 
 Знаете человека, которому это подойдёт? Перешлите ему объявление.</div>
-    <label for="link">קישור להתעניינות בהתנדבות (יחליף את {{LINK_INTEREST}} בהעתקה)</label>
-    <input id="link" placeholder="https://…">
     <div class="btns"><button id="copy" data-copy-target="post" data-ok="הועתק ✓">העתקת הטקסט</button>
       <a href="../../images/ads/09-volunteers-ru-05-find-your-role.png" download>הורדת התמונה (PNG)</a></div>
     <div class="translation"><h3>תרגום לעברית</h3><div class="text" id="translation" dir="rtl">🤝 *מחפשים מתנדבים להקמת קהילת ההייטק של רחובות והסביבה*
@@ -89,20 +87,15 @@ input{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid 
 
 ההשתתפות ללא שכר. נדון יחד במשימות ובהיקף הזמן המתאים.
 
-רוצים לשמוע עוד? השאירו פרטים: {{LINK_INTEREST}}
+רוצים לשמוע עוד? השאירו פרטים: https://linktr.ee/rehovotech
 
 מכירים מישהו או מישהי שזה מתאים להם? העבירו להם את המודעה.</div><div class="btns"><button data-copy-target="translation" data-ok="הועתק ✓">העתקת התרגום לעברית</button></div></div>
   </div>
 </div>
 <style>body>.poster{display:none}body.render>.poster{display:block}body.render>.page{display:none}</style>
 <script>if(location.hash==='#render')document.body.classList.add('render');
-const KEY=document.body.dataset.storage;const TOKEN=document.body.dataset.token;const inp=document.getElementById('link');
-try{inp.value=localStorage.getItem(KEY)||''}catch(e){}
-inp.addEventListener('input',()=>{try{localStorage.setItem(KEY,inp.value)}catch(e){}});
 document.querySelectorAll('[data-copy-target]').forEach(btn=>btn.addEventListener('click',async e=>{
-  const link=inp.value.trim();
-  if(!(link.startsWith('https://')||link.startsWith('http://'))){inp.focus();alert('יש להזין קישור תקין לפני ההעתקה');return;}
-  const t=document.getElementById(btn.dataset.copyTarget).innerText.replaceAll(TOKEN,link);
+  const t=document.getElementById(btn.dataset.copyTarget).innerText;
   try{await navigator.clipboard.writeText(t)}catch(err){
     const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
   }

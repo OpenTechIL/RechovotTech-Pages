@@ -35,7 +35,7 @@ input{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid 
 .poster-wrap img{display:block;width:100%;height:100%;object-fit:contain}
 @media (min-width:1360px){.page{grid-template-columns:minmax(0,648px) minmax(0,640px);align-items:start}}
 @media (max-width:700px){.page{padding:16px}.poster-wrap{width:100%}}
-</style></head><body data-token="{{LINK_JOIN}}" data-storage="rt-join-link">
+</style></head><body>
 <div class="poster" dir="rtl" style="background-image:url('../../images/gen/05-young.png')">
   <div class="top"><div class="mark"><svg viewBox="0 0 52 52" fill="none" stroke="#0b1e2d" stroke-width="4" stroke-linecap="round"><circle cx="14" cy="16" r="6"/><circle cx="38" cy="16" r="6"/><circle cx="26" cy="38" r="6"/><path d="M19 19l4 13M33 19l-4 13M20 16h12"/></svg></div>
     <div class="brand"><b>רחובות טק</b><span>Rehovot Tech · קהילת ההייטק של רחובות והסביבה</span></div></div>
@@ -62,11 +62,9 @@ input{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid 
 
 לפעמים הדרך הכי טובה להתחיל היא פשוט להגיע עם חבר ולפגוש עוד אנשים כמוכם.
 
-👈 קישור להצטרפות: {{LINK_JOIN}}
+👈 קישור להצטרפות: https://linktr.ee/rehovotech
 
 מי החבר או החברה הראשונים שהייתם שולחים להם את זה? 💬</div>
-    <label for="link">קישור להצטרפות (יחליף את {{LINK_JOIN}} בהעתקה)</label>
-    <input id="link" placeholder="https://…">
     <div class="btns"><button id="copy" data-copy-target="post" data-ok="הועתק ✓">העתקת הטקסט</button>
       <a href="../../images/ads/05-young-06-bring-a-friend.png" download>הורדת התמונה (PNG)</a></div>
     
@@ -74,13 +72,8 @@ input{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid 
 </div>
 <style>body>.poster{display:none}body.render>.poster{display:block}body.render>.page{display:none}</style>
 <script>if(location.hash==='#render')document.body.classList.add('render');
-const KEY=document.body.dataset.storage;const TOKEN=document.body.dataset.token;const inp=document.getElementById('link');
-try{inp.value=localStorage.getItem(KEY)||''}catch(e){}
-inp.addEventListener('input',()=>{try{localStorage.setItem(KEY,inp.value)}catch(e){}});
 document.querySelectorAll('[data-copy-target]').forEach(btn=>btn.addEventListener('click',async e=>{
-  const link=inp.value.trim();
-  if(!(link.startsWith('https://')||link.startsWith('http://'))){inp.focus();alert('יש להזין קישור תקין לפני ההעתקה');return;}
-  const t=document.getElementById(btn.dataset.copyTarget).innerText.replaceAll(TOKEN,link);
+  const t=document.getElementById(btn.dataset.copyTarget).innerText;
   try{await navigator.clipboard.writeText(t)}catch(err){
     const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
   }
