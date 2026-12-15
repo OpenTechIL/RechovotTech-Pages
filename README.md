@@ -8,7 +8,7 @@
 | תיקייה | מה יש בה |
 |---|---|
 | `index.html` | דף הבית: כל הקטגוריות |
-| `campaigns/` | קמפיינים וחומרי קהילה, למשל [חבילת מודעות ההשקה](campaigns/rechovot-tech-ads/) |
+| `campaigns/` | קמפיינים וחומרי קהילה: [חבילת מודעות ההשקה](campaigns/rechovot-tech-ads/) ו[ערכת השיווק לפייסבוק](campaigns/facebook-kit/) |
 | `tools/` | כלי ווב (בקרוב) |
 | `links/` | קישורים שימושיים (בקרוב) |
 | `wiki/` | בסיס הידע: LLM Wiki בפורמט [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md), כולל קטלוג של הדפים באתר |
