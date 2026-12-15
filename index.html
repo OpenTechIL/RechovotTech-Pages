@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>רחובות טק · דפים, כלים ומידע</title>
+<meta name="description" content="דפים, כלים, מידע וקישורים של רחובות טק, קהילת ההייטק של רחובות והסביבה.">
+<style>
+:root{--navy:#0b1e2d;--navy2:#12304a;--orange:#ff8a1f;--teal:#1fb8a8;--ink:#13212c;--paper:#f6f4ef;--muted:#5d6b75;--line:#e2e0d9}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:'Rubik','Arial Hebrew',Arial,sans-serif;line-height:1.55}
+a{color:inherit}
+header{background:var(--navy);color:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header .wrap{padding-top:56px;padding-bottom:48px}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand b{font-size:44px;font-weight:800;letter-spacing:-.5px;line-height:1}
+.brand span{font-size:18px;opacity:.7;direction:ltr}
+header p{font-size:20px;opacity:.88;max-width:640px;margin:14px 0 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+nav a{text-decoration:none;font-size:15px;font-weight:600;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(31,184,168,.7);color:#c9fff7}
+nav a:hover{background:rgba(31,184,168,.15)}
+main{padding:40px 0 24px}
+section{margin:0 0 44px}
+section>h2{font-size:24px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+section>h2::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--orange)}
+section>p{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;box-shadow:0 2px 12px rgba(11,30,45,.07);transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(11,30,45,.12)}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;background:var(--navy)}
+.card .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:18px}
+.card .d{color:var(--muted);font-size:15px;margin:0;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tags span{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#eef2f5;color:var(--navy2)}
+.tags .lic{background:#fff1e3;color:#8a4a0c}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:22px;color:var(--muted);background:transparent}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:22px 0 40px}
+footer a{color:var(--navy2)}
+@media (max-width:600px){.brand b{font-size:36px}header p{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><b>רחובות טק</b><span>Rehovot Tech</span></div>
+    <p>דפים, כלים, מידע וקישורים של קהילת ההייטק של רחובות והסביבה.</p>
+    <nav aria-label="קטגוריות">
+      <a href="#campaigns">קמפיינים וחומרי קהילה</a>
+      <a href="#tools">כלים</a>
+      <a href="#info">מידע</a>
+      <a href="#links">קישורים</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="campaigns">
+    <h2>קמפיינים וחומרי קהילה</h2>
+    <p>מודעות, תמונות וטקסטים מוכנים לשיתוף.</p>
+    <div class="grid">
+      <a class="card" href="campaigns/rechovot-tech-ads/">
+        <img src="campaigns/rechovot-tech-ads/images/ads/06-founding-01-build-it-together.png" alt="" loading="lazy">
+        <div class="in">
+          <h3>מודעות השקה, צוות הקמה והתנדבות</h3>
+          <p class="d">50 מודעות בעברית וברוסית, לפי קהלים. לכל מודעה יש טקסט להעתקה ותמונה להורדה.</p>
+          <div class="tags"><span>עברית</span><span>Русский</span><span class="lic">כל הזכויות שמורות</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="tools">
+    <h2>כלים</h2>
+    <p>כלי ווב קטנים בקוד פתוח.</p>
+    <div class="empty">בקרוב.</div>
+  </section>
+
+  <section id="info">
+    <h2>מידע</h2>
+    <p>בסיס הידע של הקהילה, בפורמט פתוח.</p>
+    <div class="grid">
+      <a class="card" href="https://github.com/OpenTechIL/RechovotTech-Pages/tree/main/wiki">
+        <div class="in">
+          <h3>בסיס הידע (Wiki)</h3>
+          <p class="d">LLM Wiki בפורמט Open Knowledge Format: מושגים, מקורות ונהלים, וגם קטלוג של הדפים באתר.</p>
+          <div class="tags"><span>OKF v0.3</span><span>Markdown</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="links">
+    <h2>קישורים</h2>
+    <p>קישורים שימושיים לקהילה.</p>
+    <div class="empty">בקרוב.</div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    המאגר מעורב רישיונות: קוד פתוח ב־AGPL-3.0, ולתוכן יש רישיון משלו בכל תיקייה. פרטים ב־<a href="https://github.com/OpenTechIL/RechovotTech-Pages#readme">README</a>.
+    · <a href="https://github.com/OpenTechIL/RechovotTech-Pages">קוד המקור ב־GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

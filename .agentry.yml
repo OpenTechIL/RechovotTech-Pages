@@ -1,0 +1,31 @@
+# agentry — AI agent dependencies for this project.
+# Declare sources and components here; run `agentry sync` to install.
+version: 1
+targets:
+  - claude
+sources:
+  - name: use-agentry
+    type: git
+    url: https://github.com/OpenTechIL/agentry
+    ref: main
+  - name: open-knowledge-format
+    type: git
+    url: https://github.com/open-knowledge-format/open-knowledge-format
+    ref: main
+components:
+  - source: use-agentry
+    type: skill
+    name: use-agentry
+    enabled: true
+    path: skills/use-agentry
+  - source: open-knowledge-format
+    type: skill
+    name: okf-consume
+    enabled: true
+  - source: open-knowledge-format
+    type: skill
+    name: okf-generate
+    enabled: true
+repositories:
+  - name: agentry
+    location: https://raw.githubusercontent.com/OpenTechIL/agentry/refs/heads/main/registry/repositories.json

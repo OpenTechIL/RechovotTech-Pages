@@ -1,0 +1,6 @@
+# agentry local dependency store (downloaded; do not commit)
+.agentry/
+
+# agentry-installed skills (recreate with `agentry sync`)
+.claude/skills/
+.DS_Store
