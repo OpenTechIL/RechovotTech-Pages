@@ -6,7 +6,7 @@ resource: https://opentechil.github.io/RechovotTech-Pages/campaigns/rechovot-tec
 tags: [campaigns, rechovot-tech, ads, hebrew, russian]
 x-rt-category: campaigns
 x-rt-license: { content: "LicenseRef-AllRightsReserved", code: "AGPL-3.0" }
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:40:00Z" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T13:05:00Z" }
 sources:
   - id: pack-readme
     resource: https://github.com/OpenTechIL/RechovotTech-Pages/blob/main/campaigns/rechovot-tech-ads/README.md
@@ -19,6 +19,8 @@ sources:
 The first page published on the site. It holds 50 ads. 30 target the original audience groups (jobs, residents, Russian-speaking residents, the business forum, and young people), 10 recruit the founding team, and 10 recruit volunteers, each in Hebrew and in Russian. The Russian ad pages also include a Hebrew translation.[^pack-readme]
 
 On each ad page you enter a real join or interest link, which replaces `{{LINK_JOIN}}` or `{{LINK_INTEREST}}`. Then you copy the post text and download the PNG. The link goes in the post text, not on the image.[^pack-readme]
+
+The chosen community logo is variant 4, **Science & entrepreneurship** (`logos/04-science.svg` and `.png`). The other four variants were removed.[^pack-readme]
 
 # Caveats
 

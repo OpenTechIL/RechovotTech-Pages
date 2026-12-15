@@ -168,7 +168,7 @@ h2{margin:0 0 4px}p{color:var(--muted);margin:0 0 14px}.grid{display:grid;grid-t
 @media (max-width:700px){body{padding:16px}}"""
     return head("רחובות טק · מודעות השקה", "he", "rtl") + f"""<body><style>{css}</style>
 <h1>רחובות טק · מודעות השקה, צוות הקמה והתנדבות</h1><p>50 מודעות: 30 לקהלי הפרסום, 10 לגיבוש צוות ההקמה ו־10 לגיוס מתנדבים. למודעות ברוסית יש גם תרגום לעברית. לחיצה על מודעה פותחת את הטקסט להעתקה ואת התמונה להורדה.</p>
-<p><a href="logos/index.html">חמש וריאציות ללוגו קבוצת הוואטסאפ</a> · <a href="group-description.txt">תיאור הקבוצה, הכללים והסרת האחריות</a></p>
+<p><a href="logos/index.html">הלוגו של הקהילה: מדע ויזמות</a> · <a href="group-description.txt">תיאור הקבוצה, הכללים והסרת האחריות</a></p>
 {''.join(rows)}</body></html>"""
 
 
